@@ -1,9 +1,7 @@
-
 # Stage 1: build
 FROM maven:3.9.0-eclipse-temurin-17-alpine AS build
 WORKDIR /app
-COPY pom.xml .
-COPY src ./src
+COPY . .
 RUN mvn -B -DskipTests package
 
 # Stage 2: runtime
